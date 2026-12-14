@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Studytoon Scene Plan",
+  "type": "object",
+  "required": ["project_id", "title", "genre", "logline", "scenes"],
+  "properties": {
+    "project_id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "genre": { "type": "string", "minLength": 1 },
+    "logline": { "type": "string", "minLength": 1 },
+    "episodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["episode_id", "title", "scene_ids"],
+        "properties": {
+          "episode_id": { "type": "string" },
+          "title": { "type": "string" },
+          "scene_ids": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "scene_id",
+          "title",
+          "role",
+          "summary",
+          "location",
+          "time",
+          "characters",
+          "concept_ids",
+          "entry_condition",
+          "exit_condition"
+        ],
+        "properties": {
+          "scene_id": { "type": "string", "pattern": "^[0-9]{4}$" },
+          "title": { "type": "string", "minLength": 1 },
+          "role": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string", "minLength": 1 },
+          "location": { "type": "string", "minLength": 1 },
+          "time": { "type": "string", "minLength": 1 },
+          "characters": { "type": "array", "items": { "type": "string" } },
+          "concept_ids": { "type": "array", "items": { "type": "string" } },
+          "entry_condition": { "type": "string" },
+          "exit_condition": { "type": "string" },
+          "fictional_events": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

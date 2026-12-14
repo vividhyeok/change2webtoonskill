@@ -1,0 +1,22 @@
+{
+  "default_font": "C:/Windows/Fonts/malgunbd.ttf",
+  "regular_font": "C:/Windows/Fonts/malgun.ttf",
+  "bold_font": "C:/Windows/Fonts/malgunbd.ttf",
+  "serif_font": "C:/Windows/Fonts/NotoSerifKR-VF.ttf",
+  "fallback_fonts": [
+    "C:/Windows/Fonts/NotoSansKR-VF.ttf",
+    "C:/Windows/Fonts/malgunbd.ttf",
+    "C:/Windows/Fonts/malgun.ttf",
+    "C:/Windows/Fonts/NGULIM.TTF",
+    "/System/Library/Fonts/AppleSDGothicNeo.ttc",
+    "/System/Library/Fonts/Supplemental/AppleGothic.ttf",
+    "/Library/Fonts/Arial Unicode.ttf",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/truetype/nanum/NanumGothicBold.ttf",
+    "/usr/share/fonts/truetype/nanum/NanumGothic.ttf"
+  ],
+  "default_font_size": 28,
+  "narration_font_size": 24,
+  "line_spacing": 8
+}

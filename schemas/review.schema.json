@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Studytoon Scene Review",
+  "type": "object",
+  "required": ["scene_id", "passed", "checks", "issues"],
+  "properties": {
+    "scene_id": { "type": "string", "pattern": "^[0-9]{4}$" },
+    "reviewed_at": { "type": "string" },
+    "passed": { "type": "boolean" },
+    "checks": {
+      "type": "object",
+      "required": [
+        "concept_accuracy",
+        "story_plausibility",
+        "scene_continuity",
+        "dialogue_naturalness",
+        "webtoon_readability",
+        "visual_consistency"
+      ],
+      "properties": {
+        "concept_accuracy": { "type": "boolean" },
+        "story_plausibility": { "type": "boolean" },
+        "scene_continuity": { "type": "boolean" },
+        "dialogue_naturalness": { "type": "boolean" },
+        "webtoon_readability": { "type": "boolean" },
+        "visual_consistency": { "type": "boolean" }
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["severity", "category", "target", "description", "action"],
+        "properties": {
+          "severity": { "type": "string", "enum": ["critical", "major", "minor"] },
+          "category": { "type": "string" },
+          "target": { "type": "string" },
+          "description": { "type": "string" },
+          "action": { "type": "string" }
+        }
+      }
+    }
+  }
+}

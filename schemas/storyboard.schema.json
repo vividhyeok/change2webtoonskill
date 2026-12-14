@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Studytoon Scene Storyboard",
+  "type": "object",
+  "required": ["scene_id", "strips"],
+  "properties": {
+    "scene_id": { "type": "string", "pattern": "^[0-9]{4}$" },
+    "target_width": { "type": "integer", "minimum": 400, "default": 800 },
+    "strips": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["strip_id", "aspect_ratio", "panels"],
+        "properties": {
+          "strip_id": { "type": "string", "pattern": "^[0-9]{2}$" },
+          "aspect_ratio": { "type": "string" },
+          "gutter_after_px": { "type": "integer", "minimum": 0, "default": 0 },
+          "reference_images": { "type": "array", "items": { "type": "string" } },
+          "panels": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": ["panel_no", "shot_type", "visual", "dialogues"],
+              "properties": {
+                "panel_no": { "type": "integer", "minimum": 1 },
+                "shot_type": { "type": "string" },
+                "framing": { "type": "string" },
+                "gutter_before": { "type": "string", "enum": ["none", "short", "medium", "long"] },
+                "visual": { "type": "string", "minLength": 1 },
+                "sfx": { "type": "string" },
+                "dialogues": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["speaker", "type", "text"],
+                    "properties": {
+                      "speaker": { "type": "string" },
+                      "type": { "type": "string", "enum": ["speech", "thought", "narration", "shout", "whisper", "caption"] },
+                      "text": { "type": "string" },
+                      "position_hint": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

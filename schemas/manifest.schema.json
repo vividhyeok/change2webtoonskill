@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Studytoon Viewer Manifest",
+  "type": "object",
+  "required": ["project_id", "title", "description", "status", "pages"],
+  "properties": {
+    "project_id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "genre": { "type": "string" },
+    "description": { "type": "string" },
+    "cover": { "type": ["string", "null"] },
+    "status": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "episodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "start_page_index"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "start_page_index": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file", "width", "height"],
+        "properties": {
+          "file": { "type": "string" },
+          "width": { "type": "integer", "minimum": 1 },
+          "height": { "type": "integer", "minimum": 1 },
+          "scene_id": { "type": "string" }
+        }
+      }
+    }
+  }
+}

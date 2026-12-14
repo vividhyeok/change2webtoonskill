@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Studytoon Coverage",
+  "type": "object",
+  "required": ["project_id", "total_concepts", "mapped_concepts", "verified_concepts", "items"],
+  "properties": {
+    "project_id": { "type": "string", "minLength": 1 },
+    "total_concepts": { "type": "integer", "minimum": 0 },
+    "mapped_concepts": { "type": "integer", "minimum": 0 },
+    "verified_concepts": { "type": "integer", "minimum": 0 },
+    "unmapped_ids": { "type": "array", "items": { "type": "string" } },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["concept_id", "scene_ids", "delivery_mechanism", "verified"],
+        "properties": {
+          "concept_id": { "type": "string" },
+          "scene_ids": { "type": "array", "items": { "type": "string" } },
+          "delivery_mechanism": { "type": "string" },
+          "fictional_framing": { "type": "string" },
+          "verified": { "type": "boolean" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

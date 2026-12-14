@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+
+# Local runtime state / viewer cache
+.studytoon-cache/
+*.log
+
+# Secrets / Environment variables (keep only .env.example)
+.env
+.env.*
+!.env.example
+
+# Personal study materials & generated webtoon projects
+# (Keep folder structure and the tiny synthetic sample lesson only)
+library/*
+!library/.gitkeep
+input/*
+!input/.gitkeep
+!input/sample_shield_lesson.md

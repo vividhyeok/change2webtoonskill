@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Studytoon — 내 웹툰 보관함</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-theme="dark">
+  <!-- 1. Library View -->
+  <div id="library-view" class="view">
+    <header class="lib-header">
+      <div class="lib-header-inner">
+        <a href="#" class="brand" id="brand-home">
+          <span class="brand-mark">ST</span>
+          <span class="brand-name">Studytoon</span>
+        </a>
+        <div class="lib-header-actions">
+          <div class="search-box">
+            <input id="search-input" type="search" placeholder="작품 제목 · 장르 검색" aria-label="작품 검색" />
+          </div>
+          <button id="refresh-btn" class="icon-btn" type="button" title="새로고침">↻ 새로고침</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="lib-main">
+      <section id="continue-section" class="lib-section hidden">
+        <div class="section-head">
+          <h2 class="section-title">이어 읽기</h2>
+        </div>
+        <div id="continue-grid" class="card-grid"></div>
+      </section>
+
+      <section class="lib-section">
+        <div class="section-head">
+          <h2 class="section-title">내 보관함</h2>
+          <span id="library-count" class="section-count"></span>
+        </div>
+        <div id="library-grid" class="card-grid"></div>
+        <div id="empty-state" class="empty-state hidden">
+          <p class="empty-title">아직 보관함에 작품이 없습니다.</p>
+          <p class="empty-desc">Antigravity에서 학습 자료를 전달하고 “이 자료 웹툰으로 만들어 줘”라고 요청해 보세요.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 2. Series Detail / Episode List View -->
+  <div id="detail-view" class="view hidden">
+    <header class="lib-header">
+      <div class="lib-header-inner">
+        <button id="detail-back-btn" class="icon-btn" type="button">← 보관함</button>
+        <div id="detail-header-title" class="detail-header-title"></div>
+        <div style="width: 78px;"></div>
+      </div>
+    </header>
+
+    <section class="detail-hero">
+      <div id="detail-backdrop" class="detail-backdrop"></div>
+      <div class="detail-hero-inner">
+        <div class="detail-cover-wrap">
+          <img id="detail-cover" class="detail-cover" alt="" />
+        </div>
+        <div class="detail-meta">
+          <div class="detail-badges">
+            <span id="detail-status" class="pill-badge"></span>
+            <span id="detail-genre" class="pill-badge pill-accent"></span>
+          </div>
+          <h1 id="detail-title" class="detail-title"></h1>
+          <p id="detail-desc" class="detail-desc"></p>
+          <div id="detail-stats" class="detail-stats"></div>
+          <div class="detail-cta-row">
+            <button id="detail-primary-cta" class="primary-btn" type="button">첫 화부터 보기</button>
+            <button id="detail-first-cta" class="secondary-btn hidden" type="button">1화부터 보기</button>
+            <button id="detail-all-cta" class="secondary-btn hidden" type="button">전체 정주행</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="detail-main">
+      <div class="episode-list-head">
+        <h2 class="section-title" style="margin: 0;">회차 목록 <span id="detail-ep-count" class="section-count"></span></h2>
+        <button id="detail-sort-btn" class="icon-btn" type="button">1화부터 ▾</button>
+      </div>
+      <div id="detail-episode-list" class="episode-list"></div>
+    </main>
+  </div>
+
+  <!-- 3. Reader View -->
+  <div id="reader-view" class="view hidden">
+    <header id="reader-top-bar" class="reader-bar reader-top-bar">
+      <button id="reader-back-btn" class="bar-btn" type="button">← 목록</button>
+      <div class="reader-title-group">
+        <div id="reader-series-title" class="reader-series-title"></div>
+        <div id="reader-episode-title" class="reader-episode-title"></div>
+      </div>
+      <div class="reader-top-actions">
+        <button id="settings-toggle-btn" class="bar-btn" type="button" title="보기 설정">⚙ 설정</button>
+      </div>
+    </header>
+
+    <!-- Settings Popover -->
+    <div id="settings-panel" class="settings-panel hidden" role="dialog" aria-label="보기 설정">
+      <div class="settings-row">
+        <span class="settings-label">읽기 방식</span>
+        <div class="segmented" id="mode-group">
+          <button type="button" data-mode="episode" class="seg-btn active">화별 보기</button>
+          <button type="button" data-mode="all" class="seg-btn">전체 정주행</button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <span class="settings-label">화면 폭</span>
+        <div class="segmented" id="width-group">
+          <button type="button" data-width="640" class="seg-btn">좁게</button>
+          <button type="button" data-width="800" class="seg-btn active">표준</button>
+          <button type="button" data-width="960" class="seg-btn">넓게</button>
+          <button type="button" data-width="full" class="seg-btn">맞춤</button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <span class="settings-label">배경 테마</span>
+        <div class="segmented" id="theme-group">
+          <button type="button" data-theme="dark" class="seg-btn active">다크</button>
+          <button type="button" data-theme="light" class="seg-btn">화이트</button>
+          <button type="button" data-theme="sepia" class="seg-btn">세피아</button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <span class="settings-label">자동 스크롤</span>
+        <div class="segmented" id="autoscroll-group">
+          <button type="button" data-speed="0" class="seg-btn active">끔</button>
+          <button type="button" data-speed="1" class="seg-btn">1x</button>
+          <button type="button" data-speed="2" class="seg-btn">2x</button>
+          <button type="button" data-speed="3" class="seg-btn">3x</button>
+        </div>
+      </div>
+      <div class="settings-hint">단축키: ←/→ 이전·다음 화 · M 목록 · Space 스크롤 · H 바 숨김</div>
+    </div>
+
+    <main id="reader-canvas" class="reader-canvas" role="main" aria-label="웹툰 본문"></main>
+
+    <footer id="reader-bottom-bar" class="reader-bar reader-bottom-bar">
+      <div class="scrubber-row">
+        <div id="progress-wrap" class="progress-wrap" title="클릭하여 위치 이동">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <span id="reader-progress-text" class="progress-text">0%</span>
+      </div>
+      <div class="nav-row">
+        <div class="nav-group">
+          <button id="prev-ep-btn" class="nav-btn" type="button">◀ 이전 화</button>
+          <button id="drawer-open-btn" class="nav-btn nav-btn-list" type="button">☰ 목록</button>
+          <button id="next-ep-btn" class="nav-btn nav-btn-next" type="button">다음 화 ▶</button>
+        </div>
+        <div class="nav-group">
+          <button id="autoscroll-quick-btn" class="nav-btn" type="button" title="자동 스크롤 켜기/끄기">▶ 자동</button>
+          <button id="scroll-top-btn" class="nav-btn" type="button" title="맨 위로">↑</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Episode List Drawer -->
+    <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+    <aside id="episode-drawer" class="episode-drawer hidden" aria-label="회차 목록">
+      <div class="drawer-header">
+        <div>
+          <div id="drawer-series-title" class="drawer-series-title"></div>
+          <div id="drawer-ep-count" class="drawer-ep-count"></div>
+        </div>
+        <button id="drawer-close-btn" class="icon-btn" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div id="drawer-list" class="drawer-list"></div>
+      <div class="drawer-footer">
+        <button id="drawer-detail-btn" class="secondary-btn" style="width: 100%;" type="button">작품 상세 페이지로 이동</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

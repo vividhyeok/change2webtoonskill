@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Studytoon Production State",
+  "type": "object",
+  "required": ["project_id", "title", "stage", "scenes", "updated_at"],
+  "properties": {
+    "project_id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string" },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "INITIALIZED",
+        "SOURCE_ANALYZED",
+        "STORY_PLANNED",
+        "ART_READY",
+        "PRODUCING",
+        "REVIEWING",
+        "COMPLETED",
+        "BLOCKED"
+      ]
+    },
+    "last_completed_scene": { "type": ["string", "null"] },
+    "next_scene": { "type": ["string", "null"] },
+    "reusable_assets": { "type": "array", "items": { "type": "string" } },
+    "last_error": { "type": ["string", "null"] },
+    "next_action": { "type": "string" },
+    "scenes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "enum": [
+          "PENDING",
+          "SCRIPTED",
+          "STORYBOARDED",
+          "RENDERED",
+          "LETTERED",
+          "REVIEWED",
+          "PUBLISHED"
+        ]
+      }
+    },
+    "created_at": { "type": "string" },
+    "updated_at": { "type": "string" }
+  }
+}

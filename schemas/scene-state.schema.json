@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Studytoon Scene State",
+  "type": "object",
+  "required": [
+    "scene_id",
+    "time_and_place",
+    "character_positions",
+    "outfits_and_props",
+    "emotional_states",
+    "character_knowledge",
+    "established_events",
+    "unresolved_conflicts",
+    "carryover_to_next"
+  ],
+  "properties": {
+    "scene_id": { "type": "string", "pattern": "^[0-9]{4}$" },
+    "time_and_place": { "type": "string" },
+    "character_positions": { "type": "object", "additionalProperties": { "type": "string" } },
+    "outfits_and_props": { "type": "object", "additionalProperties": { "type": "string" } },
+    "emotional_states": { "type": "object", "additionalProperties": { "type": "string" } },
+    "character_knowledge": {
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+    },
+    "established_events": { "type": "array", "items": { "type": "string" } },
+    "unresolved_conflicts": { "type": "array", "items": { "type": "string" } },
+    "carryover_to_next": { "type": "array", "items": { "type": "string" } }
+  }
+}

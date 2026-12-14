@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Studytoon Concepts",
+  "type": "object",
+  "required": ["project_id", "sources", "concepts"],
+  "properties": {
+    "project_id": { "type": "string", "minLength": 1 },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file", "type"],
+        "properties": {
+          "file": { "type": "string" },
+          "type": { "type": "string" },
+          "pages": { "type": "integer", "minimum": 1 },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "ambiguities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["location", "description"],
+        "properties": {
+          "location": { "type": "string" },
+          "description": { "type": "string" },
+          "handling": { "type": "string" }
+        }
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "exact_content",
+          "source_quote",
+          "source_location",
+          "conditions",
+          "exceptions",
+          "examples",
+          "prerequisites",
+          "scene_ids",
+          "status"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^C[0-9]{3,}$" },
+          "name": { "type": "string", "minLength": 1 },
+          "exact_content": { "type": "string", "minLength": 1 },
+          "source_quote": { "type": "string" },
+          "source_location": { "type": "string", "minLength": 1 },
+          "conditions": { "type": "array", "items": { "type": "string" } },
+          "exceptions": { "type": "array", "items": { "type": "string" } },
+          "examples": { "type": "array", "items": { "type": "string" } },
+          "prerequisites": { "type": "array", "items": { "type": "string" } },
+          "emphasis": { "type": "string" },
+          "scene_ids": { "type": "array", "items": { "type": "string" } },
+          "status": {
+            "type": "string",
+            "enum": ["UNMAPPED", "PLANNED", "DRAFTED", "VERIFIED"]
+          }
+        }
+      }
+    }
+  }
+}
